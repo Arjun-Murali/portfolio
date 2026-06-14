@@ -43,7 +43,7 @@ function Word({ position, children, color }) {
 
 function Cloud() {
   const group = useRef()
-  const positions = fibonacciSphere(skillCloud.length, 3.2)
+  const positions = fibonacciSphere(skillCloud.length, 2.7)
   const palette = ['#7c5cff', '#00e0ff', '#ff5c8a', '#eef0f6']
 
   useFrame((state) => {
@@ -65,7 +65,7 @@ function Cloud() {
 
 export default function SkillSphere() {
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 45 }} dpr={[1, 2]} gl={{ alpha: true }}>
+    <Canvas camera={{ position: [0, 0, 10], fov: 42 }} dpr={[1, 2]} gl={{ alpha: true }}>
       <Suspense fallback={null}>
         <Cloud />
         <OrbitControls

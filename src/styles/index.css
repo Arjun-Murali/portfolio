@@ -19,8 +19,8 @@
   --grad: linear-gradient(120deg, #7c5cff 0%, #00e0ff 100%);
   --grad-pink: linear-gradient(120deg, #ff5c8a 0%, #7c5cff 100%);
 
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'Space Grotesk', sans-serif;
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   --maxw: 1180px;
@@ -41,9 +41,11 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.6;
+  letter-spacing: -0.011em;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-feature-settings: 'ss01', 'cv01', 'cv11';
 }
 
 /* Hide default cursor only on devices with a fine pointer (desktop) */
@@ -310,6 +312,12 @@ img { max-width: 100%; display: block; }
    ============================================================ */
 .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
 .hero-canvas { position: absolute; inset: 0; z-index: 0; }
+/* readability scrim — darkens the left where the text sits, blob stays visible on the right */
+.hero::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(95deg, rgba(5,6,10,0.9) 0%, rgba(5,6,10,0.7) 28%, rgba(5,6,10,0.25) 52%, transparent 70%);
+}
 .hero-inner { position: relative; z-index: 2; width: 100%; }
 .hero-eyebrow {
   font-family: var(--font-mono);
@@ -333,11 +341,16 @@ img { max-width: 100%; display: block; }
 }
 .hero-title .line { display: block; overflow: hidden; }
 .hero-sub {
-  font-size: clamp(1.05rem, 2.2vw, 1.5rem);
-  color: var(--text-dim);
-  max-width: 46ch; margin-bottom: 2.4rem;
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  color: #c4c9da;
+  line-height: 1.7;
+  max-width: 44ch; margin-bottom: 2.6rem;
+  padding: 1rem 1.25rem 1rem 1.1rem;
+  border-left: 2px solid var(--violet);
+  background: linear-gradient(90deg, rgba(124,92,255,0.08), transparent 85%);
+  border-radius: 0 12px 12px 0;
 }
-.hero-sub b { color: var(--text); font-weight: 600; }
+.hero-sub b { color: #fff; font-weight: 600; }
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 .hero-scroll {
   position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
@@ -402,7 +415,7 @@ img { max-width: 100%; display: block; }
 }
 .chip:hover { color: var(--text); border-color: var(--violet); transform: translateY(-2px); }
 
-.skills-canvas-wrap { height: 360px; margin-top: 2rem; position: relative; }
+.skills-canvas-wrap { height: 460px; margin-top: 2.5rem; position: relative; }
 .skills-canvas-wrap::after { content: 'drag to rotate'; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--text-faint); text-transform: uppercase; }
 
 /* ============================================================
